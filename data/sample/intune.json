@@ -1,0 +1,11 @@
+{
+ "baseline": {"MinOsVersion": {"Windows":"10.0.22631","iOS":"18.1","macOS":"15.0"}, "MaxCheckinDays": 14},
+ "devices": [
+  {"DeviceName":"LT-JLAVOIE","SerialNumber":"PF3A11","OperatingSystem":"Windows","OsVersion":"10.0.26100","ComplianceState":"compliant","IsEncrypted":true,"LastSyncDateTime":"2026-11-30","UserPrincipalName":"jlavoie@example.com"},
+  {"DeviceName":"LT-MTREMBLAY","SerialNumber":"PF3A12","OperatingSystem":"Windows","OsVersion":"10.0.19045","ComplianceState":"noncompliant","IsEncrypted":true,"LastSyncDateTime":"2026-11-29","UserPrincipalName":"mtremblay@example.com"},
+  {"DeviceName":"LT-RCHEN","SerialNumber":"PF3A13","OperatingSystem":"Windows","OsVersion":"10.0.26100","ComplianceState":"noncompliant","IsEncrypted":false,"LastSyncDateTime":"2026-11-30","UserPrincipalName":"rchen@example.com"},
+  {"DeviceName":"IPHONE-KP","SerialNumber":"F2X991","OperatingSystem":"iOS","OsVersion":"17.6","ComplianceState":"compliant","IsEncrypted":true,"LastSyncDateTime":"2026-11-20","UserPrincipalName":"kpapadopoulos@example.com"},
+  {"DeviceName":"MBP-DESIGN","SerialNumber":"C02XYZ","OperatingSystem":"macOS","OsVersion":"15.1","ComplianceState":"compliant","IsEncrypted":true,"LastSyncDateTime":"2026-12-01","UserPrincipalName":"design@example.com"},
+  {"DeviceName":"MBP-DESIGN-OLD","SerialNumber":"C02XYZ","OperatingSystem":"macOS","OsVersion":"15.1","ComplianceState":"compliant","IsEncrypted":true,"LastSyncDateTime":"2026-09-01","UserPrincipalName":"design@example.com"}
+ ]
+}

@@ -1,0 +1,8 @@
+[
+ {"Name":"Default Domain Policy","Links":[{"Target":"DC=corp,DC=example,DC=com","Enforced":false,"Enabled":true}],"ComputerSettingsEnabled":true,"UserSettingsEnabled":true,"SettingCount":14,"UserSettingCount":2},
+ {"Name":"Workstation Baseline","Links":[{"Target":"OU=Workstations,DC=corp,DC=example,DC=com","Enforced":false,"Enabled":true}],"ComputerSettingsEnabled":true,"UserSettingsEnabled":true,"SettingCount":42,"UserSettingCount":0},
+ {"Name":"Block USB Storage","Links":[{"Target":"DC=corp,DC=example,DC=com","Enforced":true,"Enabled":true}],"ComputerSettingsEnabled":true,"UserSettingsEnabled":false,"SettingCount":3,"UserSettingCount":0},
+ {"Name":"Old Printer Mapping","Links":[],"ComputerSettingsEnabled":true,"UserSettingsEnabled":true,"SettingCount":2,"UserSettingCount":2},
+ {"Name":"Test Policy","Links":[{"Target":"OU=Lab,DC=corp,DC=example,DC=com","Enforced":false,"Enabled":true}],"ComputerSettingsEnabled":true,"UserSettingsEnabled":true,"SettingCount":0,"UserSettingCount":0},
+ {"Name":"Retired Wallpaper","Links":[{"Target":"OU=Users,DC=corp,DC=example,DC=com","Enforced":false,"Enabled":false}],"ComputerSettingsEnabled":false,"UserSettingsEnabled":true,"SettingCount":1,"UserSettingCount":1}
+]

@@ -1,0 +1,19 @@
+{
+ "mailboxes": [
+  {"UserPrincipalName":"jlavoie@example.com","RecipientTypeDetails":"UserMailbox","TotalItemSizeGB":18.2,"ProhibitSendQuotaGB":99,"AccountEnabled":true,"Licenses":["ENTERPRISEPACK"],"LastLogonTime":"2026-11-30","ForwardingSmtpAddress":null},
+  {"UserPrincipalName":"mtremblay@example.com","RecipientTypeDetails":"UserMailbox","TotalItemSizeGB":47.5,"ProhibitSendQuotaGB":49.5,"AccountEnabled":true,"Licenses":["ENTERPRISEPACK"],"LastLogonTime":"2026-11-29","ForwardingSmtpAddress":null},
+  {"UserPrincipalName":"sales-lead@example.com","RecipientTypeDetails":"UserMailbox","TotalItemSizeGB":6.0,"ProhibitSendQuotaGB":49.5,"AccountEnabled":true,"Licenses":["ENTERPRISEPACK"],"LastLogonTime":"2026-11-27","ForwardingSmtpAddress":"smtp:sales.lead.backup@gmail.com"},
+  {"UserPrincipalName":"support@example.com","RecipientTypeDetails":"SharedMailbox","TotalItemSizeGB":12.0,"ProhibitSendQuotaGB":49.5,"AccountEnabled":true,"Licenses":["ENTERPRISEPACK"],"LastLogonTime":"2026-11-30","ForwardingSmtpAddress":null},
+  {"UserPrincipalName":"former.employee@example.com","RecipientTypeDetails":"UserMailbox","TotalItemSizeGB":9.1,"ProhibitSendQuotaGB":49.5,"AccountEnabled":false,"Licenses":["ENTERPRISEPACK"],"LastLogonTime":"2026-07-02","ForwardingSmtpAddress":null},
+  {"UserPrincipalName":"onleave@example.com","RecipientTypeDetails":"UserMailbox","TotalItemSizeGB":3.3,"ProhibitSendQuotaGB":49.5,"AccountEnabled":true,"Licenses":["ENTERPRISEPACK"],"LastLogonTime":"2026-08-20","ForwardingSmtpAddress":"internal.colleague@example.com"}
+ ],
+ "inboxRules": [
+  {"Mailbox":"mtremblay@example.com","Name":"move invoices","ForwardTo":null},
+  {"Mailbox":"rchen@example.com","Name":"fwd","ForwardTo":"x7.collector@proton.me"}
+ ],
+ "skus": [
+  {"SkuPartNumber":"ENTERPRISEPACK","Purchased":250,"Assigned":251},
+  {"SkuPartNumber":"EMS","Purchased":100,"Assigned":70},
+  {"SkuPartNumber":"POWER_BI_PRO","Purchased":20,"Assigned":19}
+ ]
+}

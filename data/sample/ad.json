@@ -1,0 +1,28 @@
+{
+ "users": [
+  {"SamAccountName":"Administrator","Enabled":true,"LastLogonDate":"2026-11-29","PasswordNeverExpires":false,"MemberOf":["Domain Admins","Enterprise Admins","Schema Admins"]},
+  {"SamAccountName":"jlavoie","Enabled":true,"LastLogonDate":"2026-11-30","PasswordNeverExpires":false,"MemberOf":["Domain Admins"]},
+  {"SamAccountName":"mtremblay","Enabled":true,"LastLogonDate":"2026-11-28","PasswordNeverExpires":false,"MemberOf":["Helpdesk"]},
+  {"SamAccountName":"oldcontractor","Enabled":true,"LastLogonDate":"2026-06-02","PasswordNeverExpires":true,"MemberOf":[]},
+  {"SamAccountName":"kpapadopoulos","Enabled":false,"LastLogonDate":"2026-08-15","PasswordNeverExpires":false,"MemberOf":["Domain Admins"]},
+  {"SamAccountName":"svc-backup","Enabled":true,"LastLogonDate":"2026-12-01","PasswordNeverExpires":true,"MemberOf":["Backup Operators"]},
+  {"SamAccountName":"rchen","Enabled":true,"LastLogonDate":"2026-11-30","PasswordNeverExpires":false,"MemberOf":["Helpdesk"]}
+ ],
+ "computers": [
+  {"Name":"DC-MTL-01","OperatingSystem":"Windows Server 2019 Standard","Enabled":true,"LastLogonDate":"2026-12-01"},
+  {"Name":"DC-NIC-01","OperatingSystem":"Windows Server 2019 Standard","Enabled":true,"LastLogonDate":"2026-12-01"},
+  {"Name":"FS-OLD-01","OperatingSystem":"Windows Server 2012 R2","Enabled":true,"LastLogonDate":"2026-11-30"},
+  {"Name":"WS-0412","OperatingSystem":"Windows 11 Enterprise","Enabled":true,"LastLogonDate":"2026-09-10"}
+ ],
+ "sites": [
+  {"Name":"Montreal","Subnets":["10.10.0.0/16"],"DomainControllers":["DC-MTL-01"]},
+  {"Name":"Nicosia","Subnets":["10.20.0.0/16"],"DomainControllers":["DC-NIC-01"]},
+  {"Name":"Austin","Subnets":["10.30.0.0/16"],"DomainControllers":[]},
+  {"Name":"Lab","Subnets":["10.40.0.0/24"],"DomainControllers":["DC-LAB-01"]}
+ ],
+ "siteLinks": [
+  {"Name":"MTL-NIC","Sites":["Montreal","Nicosia"],"Cost":200,"ReplicationIntervalMinutes":180},
+  {"Name":"MTL-AUS","Sites":["Montreal","Austin"],"Cost":100,"ReplicationIntervalMinutes":240}
+ ],
+ "observedSubnets": ["10.10.5.0/24","10.20.8.0/24","10.50.1.0/24"]
+}

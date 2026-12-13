@@ -1,0 +1,8 @@
+{
+ "requiredKbs": ["KB9000001","KB9000002"],
+ "servers": [
+  {"Name":"DC-MTL-01","OsVersion":"Windows Server 2019 Standard","HotFixes":["KB9000001","KB9000002"],"LastBootDays":12,"FreeDiskPct":48.0,"Defender":"Running","Services":[{"Name":"NTDS","StartType":"Automatic","Status":"Running"},{"Name":"DNS","StartType":"Automatic","Status":"Running"}]},
+  {"Name":"FS-02","OsVersion":"Windows Server 2016 Standard","HotFixes":["KB9000001"],"LastBootDays":97,"FreeDiskPct":9.5,"Defender":"Running","Services":[{"Name":"LanmanServer","StartType":"Automatic","Status":"Running"},{"Name":"VSS","StartType":"Automatic","Status":"Stopped"}]},
+  {"Name":"FS-OLD-01","OsVersion":"Windows Server 2012 R2 Standard","HotFixes":[],"LastBootDays":300,"FreeDiskPct":30.0,"Defender":"Stopped","Services":[]}
+ ]
+}

@@ -1,0 +1,7 @@
+SQL-NO-FULL-BACKUP|Ledger|No full backup recorded in msdb.
+SQL-NO-FULL-BACKUP|Reports|No full backup recorded in msdb.
+SQL-NO-LOG-BACKUP|Ledger|FULL recovery but no log backup in 24 hours, so the log cannot truncate.
+SQL-JOB-FAILED|nightly-index-rebuild|Failed at 2026-12-13 01:00: The job failed. Step 1 (rebuild) error 1205: deadlock victim.
+SQL-ORPHAN-USER|Ledger.ghost|Database user has no matching server login.
+SQL-FRAGMENTED|Ledger.entries.PK__entries__3213E83F3792A503|99% fragmented, 2518 pages.
+SQL-PCT-GROWTH|Reports.Reports|Grows by 10 percent.

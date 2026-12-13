@@ -1,0 +1,70 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pester:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pester
+        shell: pwsh
+        run: |
+          Install-Module Pester -MinimumVersion 5.5 -Force -Scope CurrentUser -SkipPublisherCheck
+          $c = New-PesterConfiguration
+          $c.Run.Path = './tests'
+          $c.Run.Exit = $true
+          $c.Output.Verbosity = 'Normal'
+          Invoke-Pester -Configuration $c
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $r = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error
+          $r | Format-Table -AutoSize
+          if ($r) { exit 1 }
+      - name: shellcheck
+        run: shellcheck linux/baseline.sh scripts/run-sql-checks.sh
+  sql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start SQL Server 2022
+        run: |
+          docker run -d --name mssql -e ACCEPT_EULA=Y -e 'MSSQL_SA_PASSWORD=Sample_Passw0rd!' mcr.microsoft.com/mssql/server:2022-latest
+          for i in $(seq 1 40); do
+            docker exec mssql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'Sample_Passw0rd!' -Q 'SELECT 1' >/dev/null 2>&1 && break
+            sleep 3
+          done
+      - name: Seed faults and run the checks
+        run: |
+          docker exec -i mssql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'Sample_Passw0rd!' -b -i /dev/stdin < sql/seed_test_data.sql
+          bash scripts/run-sql-checks.sh | tee sql.txt
+      - name: Every rule fired once or more
+        shell: pwsh
+        run: |
+          Import-Module ./SysAdminOps/SysAdminOps.psd1
+          $f = Get-Content sql.txt | Read-SqlCheckOutput
+          foreach ($r in 'SQL-NO-FULL-BACKUP','SQL-NO-LOG-BACKUP','SQL-ORPHAN-USER','SQL-JOB-FAILED','SQL-FRAGMENTED','SQL-PCT-GROWTH') {
+            if (-not ($f | Where-Object Rule -eq $r)) { throw "missing $r" }
+          }
+          if ($f | Where-Object Target -eq 'Healthy') { throw 'Healthy database was flagged' }
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: baseline.sh on this runner and on the fixture root
+        run: |
+          bash linux/baseline.sh --name runner
+          test "$(bash linux/baseline.sh --root tests/fixtures/linux-root --name web-01 | wc -l)" -eq 4

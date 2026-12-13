@@ -1,0 +1,6 @@
+LNX-SSH-ROOT|web-01|PermitRootLogin yes in /etc/ssh/sshd_config
+LNX-SSH-PASSWORD|web-01|PasswordAuthentication yes in /etc/ssh/sshd_config
+LNX-SUDO-NOPASSWD|web-01|NOPASSWD:ALL in /etc/sudoers.d/deploy
+LNX-UID0|web-01|toor has UID 0
+LNX-SSH-PASSWORD|web-02|PasswordAuthentication yes in /etc/ssh/sshd_config
+LNX-UID0|web-02|backdoor has UID 0

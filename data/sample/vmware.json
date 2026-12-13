@@ -1,0 +1,18 @@
+{
+ "vms": [
+  {"Name":"app-web-01","PowerState":"PoweredOn","ToolsStatus":"toolsOk","HardwareVersion":19,"Snapshots":[]},
+  {"Name":"sql-prod-01","PowerState":"PoweredOn","ToolsStatus":"toolsOk","HardwareVersion":19,"Snapshots":[{"Name":"before-patch","Created":"2026-11-10","SizeGB":212.4}]},
+  {"Name":"file-02","PowerState":"PoweredOn","ToolsStatus":"toolsNotRunning","HardwareVersion":11,"Snapshots":[{"Name":"test","Created":"2026-11-29","SizeGB":3.1}]},
+  {"Name":"build-agent-07","PowerState":"PoweredOff","ToolsStatus":"toolsNotRunning","HardwareVersion":17,"Snapshots":[]}
+ ],
+ "datastores": [
+  {"Name":"ds-ssd-01","CapacityGB":8000,"FreeGB":900,"ProvisionedGB":15000},
+  {"Name":"ds-ssd-02","CapacityGB":8000,"FreeGB":1800,"ProvisionedGB":9000},
+  {"Name":"ds-archive","CapacityGB":20000,"FreeGB":12000,"ProvisionedGB":11000}
+ ],
+ "hosts": [
+  {"Name":"esx-mtl-01","ConnectionState":"Connected","CpuUsagePct":55,"MemUsagePct":71},
+  {"Name":"esx-mtl-02","ConnectionState":"Connected","CpuUsagePct":62,"MemUsagePct":91},
+  {"Name":"esx-mtl-03","ConnectionState":"NotResponding","CpuUsagePct":0,"MemUsagePct":0}
+ ]
+}

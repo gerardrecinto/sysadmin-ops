@@ -1,0 +1,11 @@
+{
+ "dhcpScopes": [
+  {"Scope":"Montreal-Wired","Subnet":"10.10.5.0/24","InUse":181,"Total":200},
+  {"Scope":"Montreal-Guest","Subnet":"10.10.9.0/24","InUse":251,"Total":254},
+  {"Scope":"Nicosia-Wired","Subnet":"10.20.8.0/24","InUse":90,"Total":200}
+ ],
+ "checks": [
+  {"Name":"LDAP","Host":"localhost","Port":389,"Required":true},
+  {"Name":"DNS name that should not exist","Host":"no-such-host.invalid","Port":53,"Required":true}
+ ]
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sysadmin-ops: Windows and Linux admin audits in PowerShell, SQL and Bash</title>
+<meta name="description" content="One command audits Active Directory, Group Policy, Exchange Online, Intune, VMware, Windows Server, SQL Server, NetWorker backups and Linux, then writes a report, Prometheus metrics and ServiceNow incidents.">
+<link rel="canonical" href="https://gerardrecinto.github.io/sysadmin-ops/">
+<meta property="og:title" content="sysadmin-ops">
+<meta property="og:description" content="Windows and Linux admin audits with a report, metrics and ServiceNow tickets. PowerShell, T-SQL, Bash.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e17'/%3E%3Cpath d='M8 21l5-5-5-5' stroke='%2352e0a6' stroke-width='3' fill='none'/%3E%3Cpath d='M16 22h9' stroke='%237aa2ff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070a12;--panel:#0e1422;--line:#1c2538;--tx:#e8ecf6;--mut:#8b94ab;--acc:#52e0a6;--blue:#7aa2ff;--hi:#ff6b6b;--med:#f5c451;--lo:#7aa2ff;--info:#8b94ab;--code:#0a0f1d}
+@media (prefers-color-scheme:light){:root{--bg:#f6f8fc;--panel:#fff;--line:#dfe4ef;--tx:#101828;--mut:#566079;--acc:#0f766e;--blue:#2457d6;--hi:#be123c;--med:#a16207;--lo:#2457d6;--info:#667085;--code:#0f172a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;gap:18px;align-items:center;padding:18px 0;font-size:14px;flex-wrap:wrap}nav b{margin-right:auto;font-size:16px}nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--tx)}
+.hero{position:relative;isolation:isolate;padding:34px 0 10px}
+.hero:before{content:"";position:absolute;inset:-80px -20vw auto -20vw;height:520px;z-index:-1;pointer-events:none;background:radial-gradient(420px 260px at 20% 30%,rgba(82,224,166,.22),transparent 70%),radial-gradient(400px 240px at 78% 20%,rgba(122,162,255,.22),transparent 70%);filter:blur(30px);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(40px,24px,0) scale(1.08)}}
+.tag{display:inline-block;font:12px ui-monospace,monospace;color:var(--blue);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+h1{font-size:clamp(32px,5.6vw,58px);line-height:1.05;letter-spacing:-.025em;margin:16px 0 12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--acc),var(--blue));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+.lead{color:var(--mut);max-width:740px;font-size:18px;margin:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 22px}
+.btn{display:inline-block;padding:9px 16px;border-radius:9px;border:1px solid var(--line);text-decoration:none;color:var(--tx);background:var(--panel);font:inherit;font-weight:600;cursor:pointer;transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue)}.btn.p{background:var(--acc);color:#04201c;border-color:var(--acc);animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(82,224,166,.45)}70%,100%{box-shadow:0 0 0 14px rgba(82,224,166,0)}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font:12px ui-monospace,monospace;color:var(--mut)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bar span{margin-left:8px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.term{background:var(--code);color:#d6def5;padding:14px 16px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:340px;overflow:hidden;border-right:1px solid var(--line)}
+.term .l{display:block;white-space:pre-wrap;animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.term .p{color:#52e0a6}.term .d{color:#7f8bb0}.term .h{color:#ff8a8a}.term .m{color:#f5c451}.term .c:after{content:"";display:inline-block;width:7px;height:13px;background:#d6def5;vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px}
+.tile{position:relative;text-align:left;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.tile:hover,.tile.on{transform:translateY(-3px);border-color:var(--acc)}.tile.live{animation:tilepulse .9s ease-out}
+@keyframes tilepulse{0%{box-shadow:0 0 0 0 rgba(82,224,166,.6)}100%{box-shadow:0 0 0 16px rgba(82,224,166,0)}}
+.tile small{display:block;color:var(--mut);font-size:12px}.tile b{display:block;font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}
+.sev{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line);margin-top:6px}.sev i{display:block;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.sev .h{background:var(--hi)}.sev .m{background:var(--med)}.sev .l{background:var(--lo)}.sev .n{background:var(--info)}
+.sum{display:flex;gap:18px;flex-wrap:wrap;font:12px ui-monospace,monospace;color:var(--mut);padding:0 16px 12px}.sum b{color:var(--tx);font-variant-numeric:tabular-nums}
+.detail{border-top:1px solid var(--line);padding:12px 16px;max-height:300px;overflow:auto}
+.detail h3{margin:0 0 8px;font-size:15px}.f{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.f:last-child{border:0}
+.f code{font-size:12.5px}.pill{display:inline-block;padding:0 8px;border-radius:99px;font-size:11px;font-weight:700;margin-right:6px;border:1px solid currentColor}
+.High{color:var(--hi)}.Medium{color:var(--med)}.Low{color:var(--lo)}.Info{color:var(--info)}
+.fix{color:var(--mut)}
+section{padding:46px 0 6px}h2{font-size:28px;letter-spacing:-.015em;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 20px;max-width:760px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-size:13px}tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(122,162,255,.06)}
+.st{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid}.ran{color:var(--acc)}.tested{color:var(--blue)}.gap{color:var(--med)}
+pre{background:var(--code);color:#d6def5;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:13px;line-height:1.55;margin:0}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+footer{padding:34px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--panel);padding:8px 12px;z-index:9}
+@media (max-width:720px){table{display:block;overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}h1 em{color:var(--acc);background:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav aria-label="Primary"><b>sysadmin-ops</b><a href="#audit">Live audit</a><a href="#jd">What it covers</a><a href="#run">Run it</a><a href="#verified">Verified</a><a href="https://github.com/gerardrecinto/sysadmin-ops">GitHub</a></nav>
+<main id="main">
+<header class="hero">
+<span class="tag">PowerShell 7 · T-SQL · Bash · Pester · GitHub Actions on Windows and Linux</span>
+<h1>One command. Ten systems. <em>A fix for every finding.</em></h1>
+<p class="lead">sysadmin-ops audits Active Directory, Group Policy, Exchange Online, Intune, VMware, Windows Server, SQL Server, NetWorker backups and Linux from exported data. It writes a report, Prometheus metrics, and ServiceNow incidents that do not duplicate. The terminal below replays a real run on the sample data.</p>
+<div class="btns"><button class="btn p" id="replay" type="button">Replay the audit</button><a class="btn" href="https://github.com/gerardrecinto/sysadmin-ops">Source on GitHub</a><a class="btn" href="#jd">What it covers</a></div>
+</header>
+
+<div class="stage" id="audit">
+<div class="bar"><i></i><i></i><i></i><span>pwsh: Invoke-SysAdminAudit -DataPath ./data/sample</span></div>
+<div class="split">
+<div class="term" id="term" aria-label="Terminal replay of a real audit run" role="img"></div>
+<div>
+<div class="tiles" id="tiles"></div>
+<div class="sum" id="sum"></div>
+</div>
+</div>
+<div class="detail" id="detail"><h3>Click a system to read its findings.</h3><div class="fix">Each finding has a rule id, the object, what is wrong and the fix.</div></div>
+</div>
+<p class="sub" style="margin-top:12px;font-size:14px">Sample data is hand-written to the shape of the real cmdlet output. The counts describe the sample, not an environment.</p>
+
+<section id="jd" class="rv"><h2>What it covers</h2><p class="sub"><span class="st ran">ran</span> executed against the real thing, <span class="st tested">tested</span> by tests on fixtures or mocks, <span class="st gap">gap</span> not done.</p>
+<table>
+<tr><th>Area</th><th>Where</th><th>State</th></tr>
+<tr><td>Active Directory, multisite</td><td>Ten rules: stale and privileged accounts, sites without a DC, isolated sites, unmapped and overlapping subnets, slow site links. CIDR math in PowerShell.</td><td><span class="st tested">tested</span> <span class="st gap">live domain</span></td></tr>
+<tr><td>Group Policy</td><td>Unlinked, empty, disabled and enforced-at-root policies</td><td><span class="st tested">tested</span></td></tr>
+<tr><td>Office 365 E3, Exchange Online</td><td>External forwards and inbox rules, quota, license reclaim, seats over purchase. Exchange Server 2016/2019 on premises is not covered.</td><td><span class="st tested">tested</span> <span class="st gap">live tenant</span></td></tr>
+<tr><td>Intune</td><td>Encryption, compliance, OS floor compared as versions, stale check-in, duplicates</td><td><span class="st tested">tested</span> <span class="st gap">live tenant</span></td></tr>
+<tr><td>Windows Server 2016/2019</td><td>Patch baseline, services, disk, EOL, Defender. The local snapshot runs on a Windows Server runner in CI.</td><td><span class="st ran">ran</span></td></tr>
+<tr><td>VMware</td><td>Old snapshots, tools, datastore space and overcommit, hosts</td><td><span class="st tested">tested</span> <span class="st gap">live vCenter</span></td></tr>
+<tr><td>SQL Server administration</td><td>Six T-SQL checks run against a SQL Server 2022 container in CI: missing backups, log backups, orphaned users, failed jobs, fragmentation, percent growth</td><td><span class="st ran">ran</span></td></tr>
+<tr><td>Network at system level</td><td>DHCP scope use, subnet to site mapping, DNS and TCP checks against a real listener</td><td><span class="st ran">ran</span></td></tr>
+<tr><td>Backup (NetWorker)</td><td>Missing, stale and shrinking savesets from a CSV of mminfo output. No NetWorker server was available.</td><td><span class="st tested">tested</span> <span class="st gap">live server</span></td></tr>
+<tr><td>Linux administration</td><td><code>baseline.sh</code>: sshd, sudoers, UID 0, disk, updates. Runs on a fixture root and on the real host.</td><td><span class="st ran">ran</span></td></tr>
+<tr><td>ServiceNow</td><td>Table API client, one incident per rule and target, work note on repeat. Tested against a mock, no instance.</td><td><span class="st tested">tested</span></td></tr>
+<tr><td>Monitoring, standards, documentation, projects</td><td>Prometheus textfile output, <code>docs/standards.md</code>, a runbook per system, <code>docs/roadmap.md</code></td><td><span class="st ran">ran</span></td></tr>
+</table></section>
+
+<section id="run" class="rv"><h2>Run it</h2><p class="sub">Needs PowerShell 7. No domain, tenant or vCenter.</p>
+<pre>git clone https://github.com/gerardrecinto/sysadmin-ops &amp;&amp; cd sysadmin-ops
+pwsh -c "Import-Module ./SysAdminOps/SysAdminOps.psd1; Invoke-SysAdminAudit -DataPath ./data/sample -OutDir ./out -AsOf 2026-12-01"
+pwsh -c "Invoke-Pester ./tests"       # 44 tests</pre></section>
+
+<section id="verified" class="rv"><h2>What is verified</h2>
+<table>
+<tr><td><span class="st ran">ran</span></td><td>44 Pester tests on Linux and macOS, plus Windows Server 2022 in CI; the six SQL checks against SQL Server 2022; <code>baseline.sh</code> on a fixture root and an Ubuntu runner.</td></tr>
+<tr><td><span class="st gap">not run</span></td><td>The collectors in <code>collect/</code> against a live domain, tenant or vCenter. They are syntax-checked in CI. A live NetWorker server and a ServiceNow instance were not available.</td></tr>
+</table></section>
+</main>
+<footer>Built by <a href="https://github.com/gerardrecinto">Gerard Recinto</a>. MIT licensed.</footer>
+</div>
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAMES={AD:'Active Directory',GPO:'Group Policy',EXO:'Exchange Online',Intune:'Intune',VMware:'VMware',WinServer:'Windows Server',Network:'Network',Backup:'Backup (NetWorker)',SQL:'SQL Server',Linux:'Linux'};
+const ORDER=Object.keys(NAMES);
+const $=id=>document.getElementById(id);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+let data=[],by={},timers=[],tiles={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function build(){
+  const t=$('tiles');t.innerHTML='';tiles={};
+  ORDER.forEach(k=>{const b=document.createElement('button');b.className='tile';b.type='button';
+    b.innerHTML='<small>'+NAMES[k]+'</small><b>0</b><div class="sev"><i class="h"></i><i class="m"></i><i class="l"></i><i class="n"></i></div>';
+    b.onclick=()=>show(k);t.appendChild(b);tiles[k]=b});
+}
+function count(k,final){const el=tiles[k].querySelector('b');const n=(by[k]||[]).length;
+  if(reduce||!final){el.textContent=final?n:0;}else{const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/700);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+  const g=s=>(by[k]||[]).filter(x=>x.Severity===s).length,tot=Math.max(1,n),w=tiles[k].querySelectorAll('.sev i');
+  ['High','Medium','Low','Info'].forEach((s,i)=>w[i].style.width=final?(100*g(s)/tot)+'%':'0');
+}
+function sum(final){const g=s=>data.filter(x=>x.Severity===s).length;
+  $('sum').innerHTML=final?'<span>total <b>'+data.length+'</b></span><span class="High">High <b>'+g('High')+'</b></span><span class="Medium">Medium <b>'+g('Medium')+'</b></span><span class="Low">Low <b>'+g('Low')+'</b></span><span class="Info">Info <b>'+g('Info')+'</b></span>':'<span>total <b>0</b></span>'}
+function show(k){document.querySelectorAll('.tile').forEach(x=>x.classList.remove('on'));tiles[k].classList.add('on');
+  const rows=(by[k]||[]).map(f=>'<div class="f"><span class="pill '+f.Severity+'">'+f.Severity+'</span><code>'+esc(f.Rule)+'</code> '+esc(f.Target)+'<br>'+esc(f.Detail)+'<br><span class="fix">Fix: '+esc(f.Fix)+'</span></div>').join('');
+  $('detail').innerHTML='<h3>'+NAMES[k]+' ('+(by[k]||[]).length+')</h3>'+rows}
+function line(cls,txt){const d=document.createElement('span');d.className='l '+cls;d.textContent=txt;const t=$('term');const c=t.querySelector('.c');if(c)c.classList.remove('c');d.classList.add('c');t.appendChild(d);while(t.children.length>16)t.removeChild(t.firstChild)}
+function stop(){timers.forEach(clearTimeout);timers=[]}
+function at(ms,fn){timers.push(setTimeout(fn,ms))}
+function final(){ORDER.forEach(k=>count(k,true));sum(true);const t=$('term');t.innerHTML='';
+  line('p','PS> Invoke-SysAdminAudit -DataPath ./data/sample -OutDir ./out -AsOf 2026-12-01');
+  ORDER.forEach(k=>line('',(k.padEnd(10)+String((by[k]||[]).length).padStart(3)+' findings')));line('p','Total      '+String(data.length).padStart(3)+' findings -> ./out')}
+function replay(){stop();build();sum(false);$('term').innerHTML='';
+  if(reduce){final();return}
+  let t=100;line('p','PS> Invoke-SysAdminAudit -DataPath ./data/sample -OutDir ./out -AsOf 2026-12-01');
+  ORDER.forEach(k=>{t+=520;at(t,()=>{const n=(by[k]||[]).length;line('',k.padEnd(10)+String(n).padStart(3)+' findings');tiles[k].classList.add('live');count(k,true);
+    const run=data.filter(x=>x.System===k);const done=ORDER.indexOf(k);const g=s=>data.filter(x=>ORDER.indexOf(x.System)<=done&&x.Severity===s).length;
+    $('sum').innerHTML='<span>total <b>'+data.filter(x=>ORDER.indexOf(x.System)<=done).length+'</b></span><span class="High">High <b>'+g('High')+'</b></span><span class="Medium">Medium <b>'+g('Medium')+'</b></span><span class="Low">Low <b>'+g('Low')+'</b></span><span class="Info">Info <b>'+g('Info')+'</b></span>';
+    const h=run.find(x=>x.Severity==='High');if(h)at(160,()=>line('h','  High  '+h.Rule+'  '+h.Target))})});
+  t+=700;at(t,()=>line('p','Total      '+String(data.length).padStart(3)+' findings -> ./out'));
+  t+=500;at(t,()=>{const f=data.find(x=>x.Severity==='High');line('d','PS> $f | New-SnowIncident   # dry run');line('m','  short_description: ['+f.System+'] '+f.Rule+': '+f.Target);line('m','  correlation_id: one per rule and target, so a repeat adds a note')});
+}
+fetch('findings.json').then(r=>r.json()).then(d=>{data=d;ORDER.forEach(k=>by[k]=d.filter(x=>x.System===k));build();final();
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();replay()}},{threshold:.35}).observe($('audit'))})
+ .catch(()=>{$('term').textContent='findings.json did not load. Serve this folder over http, for example: python3 -m http.server -d docs'});
+$('replay').onclick=()=>{$('audit').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});replay()};
+})();
+</script>
+</body>
+</html>

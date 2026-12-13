@@ -1,0 +1,522 @@
+[
+  {
+    "System": "AD",
+    "Rule": "AD-OLD-OS",
+    "Severity": "High",
+    "Target": "FS-OLD-01",
+    "Detail": "Runs Windows Server 2012 R2, out of vendor support.",
+    "Fix": "Upgrade or isolate on its own VLAN with a firewall rule set."
+  },
+  {
+    "System": "AD",
+    "Rule": "AD-PRIV-MEMBER",
+    "Severity": "High",
+    "Target": "jlavoie",
+    "Detail": "Member of Domain Admins and not on the approved list.",
+    "Fix": "Remove from Domain Admins, or add to the approved list with an owner and a review date."
+  },
+  {
+    "System": "AD",
+    "Rule": "AD-SITE-ISOLATED",
+    "Severity": "High",
+    "Target": "Lab",
+    "Detail": "Site is in no site link, so its DCs cannot replicate.",
+    "Fix": "Add the site to a site link with a cost that matches the real WAN path."
+  },
+  {
+    "System": "Backup",
+    "Rule": "BAK-NO-SAVESET",
+    "Severity": "High",
+    "Target": "build-agent-07",
+    "Detail": "No saveset in the report window.",
+    "Fix": "Check the client is in a protection group and that the nsrexecd service is running on it."
+  },
+  {
+    "System": "Backup",
+    "Rule": "BAK-STALE",
+    "Severity": "High",
+    "Target": "fs-02",
+    "Detail": "Last backup 74 hours ago (E:\\shares).",
+    "Fix": "Read the savegrp log for the failure, fix, and run the group by hand."
+  },
+  {
+    "System": "EXO",
+    "Rule": "EXO-FORWARD-EXTERNAL",
+    "Severity": "High",
+    "Target": "sales-lead@example.com",
+    "Detail": "Mailbox forwards to smtp:sales.lead.backup@gmail.com.",
+    "Fix": "Remove the forward unless a ticket approves it; check the message trace for what already left."
+  },
+  {
+    "System": "EXO",
+    "Rule": "EXO-LICENSE-SHORT",
+    "Severity": "High",
+    "Target": "ENTERPRISEPACK",
+    "Detail": "251 assigned, 250 purchased.",
+    "Fix": "Buy seats or reclaim unused ones before the next billing run."
+  },
+  {
+    "System": "EXO",
+    "Rule": "EXO-RULE-EXTERNAL",
+    "Severity": "High",
+    "Target": "rchen@example.com",
+    "Detail": "Inbox rule 'fwd' forwards to x7.collector@proton.me.",
+    "Fix": "Delete the rule and treat the account as possibly compromised: reset the password, revoke sessions."
+  },
+  {
+    "System": "Intune",
+    "Rule": "INT-NO-ENCRYPTION",
+    "Severity": "High",
+    "Target": "LT-RCHEN",
+    "Detail": "Disk is not encrypted (rchen@example.com).",
+    "Fix": "Push the BitLocker or FileVault policy and confirm the recovery key escrowed to Entra ID."
+  },
+  {
+    "System": "Linux",
+    "Rule": "LNX-SSH-ROOT",
+    "Severity": "High",
+    "Target": "web-01",
+    "Detail": "PermitRootLogin yes in /etc/ssh/sshd_config",
+    "Fix": "Set PermitRootLogin no in sshd_config and reload sshd."
+  },
+  {
+    "System": "Linux",
+    "Rule": "LNX-UID0",
+    "Severity": "High",
+    "Target": "web-01",
+    "Detail": "toor has UID 0",
+    "Fix": "Only root should have UID 0. Lock or delete the other account."
+  },
+  {
+    "System": "Linux",
+    "Rule": "LNX-UID0",
+    "Severity": "High",
+    "Target": "web-02",
+    "Detail": "backdoor has UID 0",
+    "Fix": "Only root should have UID 0. Lock or delete the other account."
+  },
+  {
+    "System": "SQL",
+    "Rule": "SQL-NO-FULL-BACKUP",
+    "Severity": "High",
+    "Target": "Ledger",
+    "Detail": "No full backup recorded in msdb.",
+    "Fix": "Take a full backup now, then schedule it. Without one there is nothing to restore from."
+  },
+  {
+    "System": "SQL",
+    "Rule": "SQL-NO-FULL-BACKUP",
+    "Severity": "High",
+    "Target": "Reports",
+    "Detail": "No full backup recorded in msdb.",
+    "Fix": "Take a full backup now, then schedule it. Without one there is nothing to restore from."
+  },
+  {
+    "System": "SQL",
+    "Rule": "SQL-NO-LOG-BACKUP",
+    "Severity": "High",
+    "Target": "Ledger",
+    "Detail": "FULL recovery but no log backup in 24 hours, so the log cannot truncate.",
+    "Fix": "Schedule log backups, or switch to SIMPLE recovery if point-in-time restore is not needed. Otherwise the log grows until the disk fills."
+  },
+  {
+    "System": "VMware",
+    "Rule": "DS-LOW-SPACE",
+    "Severity": "High",
+    "Target": "ds-ssd-01",
+    "Detail": "11% free.",
+    "Fix": "Expand, or Storage vMotion the largest VMs. VMs pause when a thin datastore fills."
+  },
+  {
+    "System": "VMware",
+    "Rule": "HOST-DOWN",
+    "Severity": "High",
+    "Target": "esx-mtl-03",
+    "Detail": "Host state is NotResponding.",
+    "Fix": "Check iDRAC or iLO and the management network; HA should have restarted its VMs."
+  },
+  {
+    "System": "VMware",
+    "Rule": "VM-OLD-SNAPSHOT",
+    "Severity": "High",
+    "Target": "sql-prod-01",
+    "Detail": "Snapshot 'before-patch' is 21 days old and 212.4 GB.",
+    "Fix": "Consolidate it. Long snapshot chains slow the disk and can fill the datastore."
+  },
+  {
+    "System": "WinServer",
+    "Rule": "WS-DEFENDER-OFF",
+    "Severity": "High",
+    "Target": "FS-OLD-01",
+    "Detail": "Defender service is Stopped.",
+    "Fix": "Start it; if another AV is installed, confirm it reports healthy."
+  },
+  {
+    "System": "WinServer",
+    "Rule": "WS-MISSING-KB",
+    "Severity": "High",
+    "Target": "FS-02",
+    "Detail": "Missing: KB9000002.",
+    "Fix": "Approve in WSUS or Windows Update for Business, patch in the next window, reboot."
+  },
+  {
+    "System": "WinServer",
+    "Rule": "WS-MISSING-KB",
+    "Severity": "High",
+    "Target": "FS-OLD-01",
+    "Detail": "Missing: KB9000001, KB9000002.",
+    "Fix": "Approve in WSUS or Windows Update for Business, patch in the next window, reboot."
+  },
+  {
+    "System": "WinServer",
+    "Rule": "WS-OS-EOL",
+    "Severity": "High",
+    "Target": "FS-OLD-01",
+    "Detail": "Windows Server 2012 R2 Standard is out of support.",
+    "Fix": "Migrate the roles to a supported release."
+  },
+  {
+    "System": "AD",
+    "Rule": "AD-PRIV-DISABLED",
+    "Severity": "Medium",
+    "Target": "kpapadopoulos",
+    "Detail": "Disabled account still in Domain Admins.",
+    "Fix": "Remove from Domain Admins."
+  },
+  {
+    "System": "AD",
+    "Rule": "AD-PWD-NEVER-EXPIRES",
+    "Severity": "Medium",
+    "Target": "oldcontractor",
+    "Detail": "Password never expires.",
+    "Fix": "Clear the flag and let the domain password policy apply."
+  },
+  {
+    "System": "AD",
+    "Rule": "AD-REPL-SLOW",
+    "Severity": "Medium",
+    "Target": "MTL-AUS",
+    "Detail": "Replication interval is 240 minutes.",
+    "Fix": "Lower the interval to 180 minutes or less."
+  },
+  {
+    "System": "AD",
+    "Rule": "AD-SITE-NO-DC",
+    "Severity": "Medium",
+    "Target": "Austin",
+    "Detail": "Site has subnets but no domain controller, so clients authenticate across the WAN.",
+    "Fix": "Add a DC or a read-only DC, or enable Universal Group Membership Caching for the site."
+  },
+  {
+    "System": "AD",
+    "Rule": "AD-STALE-USER",
+    "Severity": "Medium",
+    "Target": "oldcontractor",
+    "Detail": "Enabled, last logon 182 days ago.",
+    "Fix": "Disable, move to a quarantine OU, delete after 30 more days if nobody objects."
+  },
+  {
+    "System": "AD",
+    "Rule": "AD-SUBNET-UNMAPPED",
+    "Severity": "Medium",
+    "Target": "10.50.1.0/24",
+    "Detail": "Clients seen in this subnet are not in any AD site, so they pick a DC at random.",
+    "Fix": "Create the subnet in AD Sites and Services and assign it to the nearest site."
+  },
+  {
+    "System": "Backup",
+    "Rule": "BAK-SIZE-DROP",
+    "Severity": "Medium",
+    "Target": "sql-prod-01 D:\\data",
+    "Detail": "Latest saveset is 9% of the median.",
+    "Fix": "A shrinking backup often means files were skipped; check for open-file errors."
+  },
+  {
+    "System": "EXO",
+    "Rule": "EXO-DISABLED-LICENSED",
+    "Severity": "Medium",
+    "Target": "former.employee@example.com",
+    "Detail": "Sign-in is blocked but a license is still assigned.",
+    "Fix": "Convert to a shared mailbox if the data is needed, then remove the license."
+  },
+  {
+    "System": "EXO",
+    "Rule": "EXO-QUOTA-NEAR",
+    "Severity": "Medium",
+    "Target": "mtremblay@example.com",
+    "Detail": "Mailbox is at 96% of its send quota.",
+    "Fix": "Enable the archive mailbox or ask the owner to clean up."
+  },
+  {
+    "System": "GPO",
+    "Rule": "GPO-ENFORCED-ROOT",
+    "Severity": "Medium",
+    "Target": "Block USB Storage",
+    "Detail": "Enforced link at the domain root overrides every lower policy.",
+    "Fix": "Drop Enforced, or link lower and document why."
+  },
+  {
+    "System": "Intune",
+    "Rule": "INT-NONCOMPLIANT",
+    "Severity": "Medium",
+    "Target": "LT-MTREMBLAY",
+    "Detail": "Compliance state is noncompliant.",
+    "Fix": "Open the device compliance blade, fix the failing setting, then sync the device."
+  },
+  {
+    "System": "Intune",
+    "Rule": "INT-NONCOMPLIANT",
+    "Severity": "Medium",
+    "Target": "LT-RCHEN",
+    "Detail": "Compliance state is noncompliant.",
+    "Fix": "Open the device compliance blade, fix the failing setting, then sync the device."
+  },
+  {
+    "System": "Intune",
+    "Rule": "INT-OS-OLD",
+    "Severity": "Medium",
+    "Target": "IPHONE-KP",
+    "Detail": "iOS 17.6 is below the baseline 18.1.",
+    "Fix": "Assign the feature or quality update ring and check it applies."
+  },
+  {
+    "System": "Intune",
+    "Rule": "INT-OS-OLD",
+    "Severity": "Medium",
+    "Target": "LT-MTREMBLAY",
+    "Detail": "Windows 10.0.19045 is below the baseline 10.0.22631.",
+    "Fix": "Assign the feature or quality update ring and check it applies."
+  },
+  {
+    "System": "Intune",
+    "Rule": "INT-STALE-CHECKIN",
+    "Severity": "Medium",
+    "Target": "MBP-DESIGN-OLD",
+    "Detail": "No check-in for 91 days.",
+    "Fix": "Contact the owner; retire the device if it is lost."
+  },
+  {
+    "System": "Linux",
+    "Rule": "LNX-SSH-PASSWORD",
+    "Severity": "Medium",
+    "Target": "web-01",
+    "Detail": "PasswordAuthentication yes in /etc/ssh/sshd_config",
+    "Fix": "Set PasswordAuthentication no and use keys; reload sshd."
+  },
+  {
+    "System": "Linux",
+    "Rule": "LNX-SSH-PASSWORD",
+    "Severity": "Medium",
+    "Target": "web-02",
+    "Detail": "PasswordAuthentication yes in /etc/ssh/sshd_config",
+    "Fix": "Set PasswordAuthentication no and use keys; reload sshd."
+  },
+  {
+    "System": "Linux",
+    "Rule": "LNX-SUDO-NOPASSWD",
+    "Severity": "Medium",
+    "Target": "web-01",
+    "Detail": "NOPASSWD:ALL in /etc/sudoers.d/deploy",
+    "Fix": "Replace NOPASSWD with a command allow-list in /etc/sudoers.d/."
+  },
+  {
+    "System": "Network",
+    "Rule": "NET-DHCP-EXHAUSTED",
+    "Severity": "Medium",
+    "Target": "Montreal-Guest (10.10.9.0/24)",
+    "Detail": "99% of 254 leases in use.",
+    "Fix": "Widen the scope, shorten the lease time on guest VLANs, or split the subnet."
+  },
+  {
+    "System": "Network",
+    "Rule": "NET-DHCP-EXHAUSTED",
+    "Severity": "Medium",
+    "Target": "Montreal-Wired (10.10.5.0/24)",
+    "Detail": "90% of 200 leases in use.",
+    "Fix": "Widen the scope, shorten the lease time on guest VLANs, or split the subnet."
+  },
+  {
+    "System": "SQL",
+    "Rule": "SQL-JOB-FAILED",
+    "Severity": "Medium",
+    "Target": "nightly-index-rebuild",
+    "Detail": "Failed at 2026-12-13 01:00: The job failed. Step 1 (rebuild) error 1205: deadlock victim.",
+    "Fix": "Open the job history, fix the step, and run it again."
+  },
+  {
+    "System": "SQL",
+    "Rule": "SQL-ORPHAN-USER",
+    "Severity": "Medium",
+    "Target": "Ledger.ghost",
+    "Detail": "Database user has no matching server login.",
+    "Fix": "Re-map with ALTER USER ... WITH LOGIN = ..., or drop the user."
+  },
+  {
+    "System": "VMware",
+    "Rule": "DS-LOW-SPACE",
+    "Severity": "Medium",
+    "Target": "ds-ssd-02",
+    "Detail": "22% free.",
+    "Fix": "Plan an expansion this quarter."
+  },
+  {
+    "System": "VMware",
+    "Rule": "HOST-MEM-HIGH",
+    "Severity": "Medium",
+    "Target": "esx-mtl-02",
+    "Detail": "Memory at 91%.",
+    "Fix": "Rebalance with DRS or add a host before ballooning starts."
+  },
+  {
+    "System": "WinServer",
+    "Rule": "WS-DISK-LOW",
+    "Severity": "Medium",
+    "Target": "FS-02",
+    "Detail": "System volume 9.5% free.",
+    "Fix": "Clear the component store with DISM, move logs, or grow the disk."
+  },
+  {
+    "System": "WinServer",
+    "Rule": "WS-SERVICE-STOPPED",
+    "Severity": "Medium",
+    "Target": "FS-02/VSS",
+    "Detail": "Automatic service is Stopped.",
+    "Fix": "Start it and read the System log for why it stopped."
+  },
+  {
+    "System": "AD",
+    "Rule": "AD-PWD-NEVER-EXPIRES",
+    "Severity": "Low",
+    "Target": "svc-backup",
+    "Detail": "Password never expires.",
+    "Fix": "Move to a group managed service account (gMSA)."
+  },
+  {
+    "System": "AD",
+    "Rule": "AD-STALE-COMPUTER",
+    "Severity": "Low",
+    "Target": "WS-0412",
+    "Detail": "Enabled, no logon for 82 days.",
+    "Fix": "Disable the computer object; delete after 30 days."
+  },
+  {
+    "System": "EXO",
+    "Rule": "EXO-INACTIVE",
+    "Severity": "Low",
+    "Target": "former.employee@example.com",
+    "Detail": "No sign-in for 152 days and still licensed.",
+    "Fix": "Confirm with the manager, then reclaim the license."
+  },
+  {
+    "System": "EXO",
+    "Rule": "EXO-INACTIVE",
+    "Severity": "Low",
+    "Target": "onleave@example.com",
+    "Detail": "No sign-in for 103 days and still licensed.",
+    "Fix": "Confirm with the manager, then reclaim the license."
+  },
+  {
+    "System": "EXO",
+    "Rule": "EXO-SHARED-LICENSED",
+    "Severity": "Low",
+    "Target": "support@example.com",
+    "Detail": "Shared mailbox under 50 GB holds a paid license.",
+    "Fix": "Remove the license; shared mailboxes under 50 GB do not need one."
+  },
+  {
+    "System": "GPO",
+    "Rule": "GPO-EMPTY",
+    "Severity": "Low",
+    "Target": "Test Policy",
+    "Detail": "Linked but has no settings.",
+    "Fix": "Delete it; empty GPOs still cost time at logon."
+  },
+  {
+    "System": "GPO",
+    "Rule": "GPO-LINKS-DISABLED",
+    "Severity": "Low",
+    "Target": "Retired Wallpaper",
+    "Detail": "Every link is disabled.",
+    "Fix": "Re-enable the link or delete the GPO."
+  },
+  {
+    "System": "GPO",
+    "Rule": "GPO-UNLINKED",
+    "Severity": "Low",
+    "Target": "Old Printer Mapping",
+    "Detail": "Not linked anywhere.",
+    "Fix": "Back it up, then delete it."
+  },
+  {
+    "System": "Intune",
+    "Rule": "INT-DUPLICATE",
+    "Severity": "Low",
+    "Target": "C02XYZ",
+    "Detail": "2 records share one serial number.",
+    "Fix": "Delete the older records; duplicates skew compliance counts."
+  },
+  {
+    "System": "SQL",
+    "Rule": "SQL-FRAGMENTED",
+    "Severity": "Low",
+    "Target": "Ledger.entries.PK__entries__3213E83F3792A503",
+    "Detail": "99% fragmented, 2518 pages.",
+    "Fix": "REORGANIZE between 5% and 30%, REBUILD above 30%, in the maintenance window."
+  },
+  {
+    "System": "SQL",
+    "Rule": "SQL-PCT-GROWTH",
+    "Severity": "Low",
+    "Target": "Reports.Reports",
+    "Detail": "Grows by 10 percent.",
+    "Fix": "Set a fixed growth size in MB so a large file does not grow in huge, slow steps."
+  },
+  {
+    "System": "VMware",
+    "Rule": "VM-OLD-HW",
+    "Severity": "Low",
+    "Target": "file-02",
+    "Detail": "Virtual hardware version 11.",
+    "Fix": "Schedule an upgrade after tools are current."
+  },
+  {
+    "System": "VMware",
+    "Rule": "VM-TOOLS",
+    "Severity": "Low",
+    "Target": "file-02",
+    "Detail": "VMware Tools status is toolsNotRunning.",
+    "Fix": "Install or restart VMware Tools so quiesced backups and graceful shutdown work."
+  },
+  {
+    "System": "WinServer",
+    "Rule": "WS-UPTIME-LONG",
+    "Severity": "Low",
+    "Target": "FS-02",
+    "Detail": "Up 97 days, so patches probably wait for a reboot.",
+    "Fix": "Reboot in the next window."
+  },
+  {
+    "System": "WinServer",
+    "Rule": "WS-UPTIME-LONG",
+    "Severity": "Low",
+    "Target": "FS-OLD-01",
+    "Detail": "Up 300 days, so patches probably wait for a reboot.",
+    "Fix": "Reboot in the next window."
+  },
+  {
+    "System": "EXO",
+    "Rule": "EXO-LICENSE-SURPLUS",
+    "Severity": "Info",
+    "Target": "EMS",
+    "Detail": "30 of 100 seats are unused.",
+    "Fix": "Reduce the seat count at renewal."
+  },
+  {
+    "System": "GPO",
+    "Rule": "GPO-SPLIT",
+    "Severity": "Info",
+    "Target": "Workstation Baseline",
+    "Detail": "Only computer settings are in use but the user side is enabled.",
+    "Fix": "Disable the user side to speed up logon."
+  }
+]
