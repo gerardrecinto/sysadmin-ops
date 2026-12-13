@@ -171,12 +171,12 @@ Describe 'ServiceNow' {
     }
     It 'creates an incident when none is open' {
         Mock -ModuleName SysAdminOps Invoke-RestMethod { if ($Method -eq 'Get') { [pscustomobject]@{ result = @() } } else { [pscustomobject]@{ result = [pscustomobject]@{ sys_id = 'abc' } } } }
-        $cred = [pscredential]::new('u', (ConvertTo-SecureString 'p' -AsPlainText -Force))
+        $cred = [pscredential]::new('u', [securestring]::new())
         (New-SnowIncident -Finding $finding -Instance dev1 -Credential $cred).Action | Should -Be 'Created'
     }
     It 'adds a work note instead of a second incident when one is open' {
         Mock -ModuleName SysAdminOps Invoke-RestMethod { if ($Method -eq 'Get') { [pscustomobject]@{ result = @([pscustomobject]@{ sys_id = 'xyz' }) } } else { $null } }
-        $cred = [pscredential]::new('u', (ConvertTo-SecureString 'p' -AsPlainText -Force))
+        $cred = [pscredential]::new('u', [securestring]::new())
         $r = New-SnowIncident -Finding $finding -Instance dev1 -Credential $cred
         $r.Action | Should -Be 'Updated'; $r.SysId | Should -Be 'xyz'
         Should -Invoke -ModuleName SysAdminOps Invoke-RestMethod -ParameterFilter { $Method -eq 'Patch' } -Times 1
